@@ -149,7 +149,7 @@
       <AssemblyReference>NPOI.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="1138,1680" sap2010:WorkflowViewState.IdRef="Sequence_9">
+  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="1784,841.6566666666666" sap2010:WorkflowViewState.IdRef="Sequence_9">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="Environment" />
       <Variable x:TypeArguments="x:String" Name="OePUsername" />
@@ -198,7 +198,7 @@
               <OutArgument x:TypeArguments="x:String">[LifeCareURL]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:String">[in_Config("LifeCareURL").ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String">[in_Config("LifeCareECLoginUrl").ToString]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
         </scg:List>
@@ -337,10 +337,10 @@
         <Sequence DisplayName="Finally" sap2010:WorkflowViewState.IdRef="Sequence_23" />
       </TryCatch.Finally>
     </TryCatch>
-    <TryCatch DisplayName="Try Catch LifeCare" sap:VirtualizedContainerService.HintSize="479,971" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+    <TryCatch DisplayName="Try Catch LifeCare" sap:VirtualizedContainerService.HintSize="479,48" sap2010:WorkflowViewState.IdRef="TryCatch_5">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
@@ -355,7 +355,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <lg:Launch_and_Login DisplayName="Launch and Login" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="Launch_and_Login_4" in_CredentialName="Cred_NA_LifeCare" in_Environment="[Environment]" in_Url="[LifeCareURL]" />
+          <lg:Launch_and_Login DisplayName="Launch and Login" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="Launch_and_Login_5" in_CredentialName="[in_Config(&quot;Cred_NA_LifeCare&quot;).ToString]" in_Environment="[Environment]" in_Url="[in_Config(&quot;LifeCareECLoginUrl&quot;).ToString]" />
         </Sequence>
       </TryCatch.Try>
       <TryCatch.Catches>
