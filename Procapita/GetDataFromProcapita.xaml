@@ -7,7 +7,7 @@
     <x:Property Name="DateFrom" Type="InArgument(x:String)" />
     <x:Property Name="DateTo" Type="InArgument(x:String)" />
   </x:Members>
-  <sap:VirtualizedContainerService.HintSize>2029,2404</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1070,2511</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -50,6 +50,16 @@
       <x:String>System.Drawing</x:String>
       <x:String>System.IO</x:String>
       <x:String>System.Net.Mail</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.Core.Activities.SAP</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -133,7 +143,12 @@
       <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Sequence Get Data From Procapita" sap:VirtualizedContainerService.HintSize="792,2339" sap2010:WorkflowViewState.IdRef="Sequence_400">
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Sequence Get Data From Procapita" sap:VirtualizedContainerService.HintSize="834,2446" sap2010:WorkflowViewState.IdRef="Sequence_400">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="Procapita_Table" />
       <Variable x:TypeArguments="sd:DataTable" Name="Kontaktperson_Procapita_Table" />
@@ -143,67 +158,134 @@
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch Get Data From Procapita" sap:VirtualizedContainerService.HintSize="730,2228" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch Get Data From Procapita" sap:VirtualizedContainerService.HintSize="786,2349" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <If Condition="[Not io_DictProcapitaTables.ContainsKey(DictionaryKey)]" DisplayName="Get Data From Procapita" sap:VirtualizedContainerService.HintSize="692,2000" sap2010:WorkflowViewState.IdRef="If_109">
+        <If Condition="[Not io_DictProcapitaTables.ContainsKey(DictionaryKey)]" DisplayName="Get Data From Procapita" sap:VirtualizedContainerService.HintSize="748,2121" sap2010:WorkflowViewState.IdRef="If_109">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <If.Then>
-            <Sequence DisplayName="Get Data From Procapita" sap:VirtualizedContainerService.HintSize="656,1811" sap2010:WorkflowViewState.IdRef="Sequence_390">
+            <Sequence DisplayName="Get Data From Procapita" sap:VirtualizedContainerService.HintSize="712,1932" sap2010:WorkflowViewState.IdRef="Sequence_390">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <Switch x:TypeArguments="x:String" DisplayName="Switch Get Procapita Data" Expression="[ReportType]" sap:VirtualizedContainerService.HintSize="594,1213" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+              <Switch x:TypeArguments="x:String" DisplayName="Switch Get Procapita Data" Expression="[ReportType]" sap:VirtualizedContainerService.HintSize="664,1670" sap2010:WorkflowViewState.IdRef="Switch`1_1">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Sequence x:Key="Avlösarservice LSS" DisplayName="Avlösarservice LSS" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                <Sequence x:Key="Avlösarservice LSS" DisplayName="Avlösarservice LSS" sap:VirtualizedContainerService.HintSize="624,1418" sap2010:WorkflowViewState.IdRef="Sequence_68">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="x:Boolean" Name="SearchResultFound" />
                   </Sequence.Variables>
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:RetryScope DisplayName="Retry Scope Search Avlösare" sap:VirtualizedContainerService.HintSize="492,853" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="3">
+                  <ui:RetryScope DisplayName="Retry Scope Search Avlösare" sap:VirtualizedContainerService.HintSize="576,1240" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="3">
                     <ui:RetryScope.ActivityBody>
                       <ActivityAction>
-                        <Sequence DisplayName="Action Search Avlösare" sap:VirtualizedContainerService.HintSize="450,678" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                        <Sequence DisplayName="Action Search Avlösare" sap:VirtualizedContainerService.HintSize="534,985" sap2010:WorkflowViewState.IdRef="Sequence_408">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <pg:Search DisplayName="Private: Search - Avlösare" sap:VirtualizedContainerService.HintSize="388,398" sap2010:WorkflowViewState.IdRef="Search_2" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Avlösare i hemmet 9 § p 5" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="19" out_ResultFound="[SearchResultFound]">
+                          <Sequence DisplayName="Action Search Avlösare" sap:VirtualizedContainerService.HintSize="486,891" sap2010:WorkflowViewState.IdRef="Sequence_404">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                          </pg:Search>
-                          <ui:CheckTrue DisplayName="Check True SearchResultFound Avlösare" ErrorMessage="No result was found." Expression="[SearchResultFound]" sap:VirtualizedContainerService.HintSize="388,129" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
+                            <TryCatch DisplayName="Try Search 19" sap:VirtualizedContainerService.HintSize="438,626" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <TryCatch.Try>
+                                <pg:Search DisplayName="Private: Search - Avlösare (19)" sap:VirtualizedContainerService.HintSize="284,398" sap2010:WorkflowViewState.IdRef="Search_23" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Avlösarservice 9 § p 5" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="19" out_ResultFound="[SearchResultFound]">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </pg:Search>
+                              </TryCatch.Try>
+                              <TryCatch.Catches>
+                                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,21" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ActivityAction x:TypeArguments="s:Exception">
+                                    <ActivityAction.Argument>
+                                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                    </ActivityAction.Argument>
+                                    <Sequence DisplayName="Catch 19" sap:VirtualizedContainerService.HintSize="416,64" sap2010:WorkflowViewState.IdRef="Sequence_403">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ui:LogMessage DisplayName="Log 19 failed" sap:VirtualizedContainerService.HintSize="434,92" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[&quot;Sökning med 19 misslyckades, testar 20: &quot; + exception.Message]" />
+                                      <Assign DisplayName="SearchResultFound = False" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_307">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Boolean">[SearchResultFound]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                    </Sequence>
+                                  </ActivityAction>
+                                </Catch>
+                              </TryCatch.Catches>
+                            </TryCatch>
+                            <If Condition="[Not SearchResultFound]" DisplayName="If no result with 19" sap:VirtualizedContainerService.HintSize="484,587" sap2010:WorkflowViewState.IdRef="If_117">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <If.Then>
+                                <pg:Search DisplayName="Private: Search - Avlösare (20)" sap:VirtualizedContainerService.HintSize="284,398" sap2010:WorkflowViewState.IdRef="Search_24" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Avlösarservice 9 § p 5" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="20" out_ResultFound="[SearchResultFound]">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </pg:Search>
+                              </If.Then>
+                            </If>
+                            <ui:CheckTrue DisplayName="Check True SearchResultFound Avlösare" ErrorMessage="No result was found (19 or 20)." Expression="[SearchResultFound]" sap:VirtualizedContainerService.HintSize="438,52" sap2010:WorkflowViewState.IdRef="CheckTrue_6" />
+                          </Sequence>
                         </Sequence>
                       </ActivityAction>
                     </ui:RetryScope.ActivityBody>
@@ -213,25 +295,25 @@
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:RetryScope>
-                  <If Condition="[SearchResultFound]" DisplayName="If SearchResultFound Avlösare" sap:VirtualizedContainerService.HintSize="492,380" sap2010:WorkflowViewState.IdRef="If_8">
+                  <If Condition="[SearchResultFound]" DisplayName="If SearchResultFound Avlösare" sap:VirtualizedContainerService.HintSize="576,52" sap2010:WorkflowViewState.IdRef="If_8">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Get Table Avlösare" sap:VirtualizedContainerService.HintSize="450,191" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                      <Sequence DisplayName="Get Table Avlösare" sap:VirtualizedContainerService.HintSize="416,174" sap2010:WorkflowViewState.IdRef="Sequence_31">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <pg1:Get_Table DisplayName="Private: Get Table Avlösare" sap:VirtualizedContainerService.HintSize="388,80" sap2010:WorkflowViewState.IdRef="Get_Table_2" in_FilePathToApplication="[FilePathToApplication]" out_dt="[Procapita_Table]" />
+                        <pg1:Get_Table DisplayName="Private: Get Table Avlösare" sap:VirtualizedContainerService.HintSize="368,80" sap2010:WorkflowViewState.IdRef="Get_Table_2" in_FilePathToApplication="[FilePathToApplication]" out_dt="[Procapita_Table]" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
@@ -245,7 +327,7 @@
                     </If.Else>
                   </If>
                 </Sequence>
-                <Sequence x:Key="Kontaktperson LSS" DisplayName="Get Kontaktperson" sap:VirtualizedContainerService.HintSize="554,787" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                <Sequence x:Key="Kontaktperson LSS" DisplayName="Get Kontaktperson" sap:VirtualizedContainerService.HintSize="576,1321" sap2010:WorkflowViewState.IdRef="Sequence_37">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="x:Boolean" Name="SearchResultFound" />
                     <Variable x:TypeArguments="x:Int32" Name="EmptyRowIndex" />
@@ -253,28 +335,80 @@
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:RetryScope DisplayName="Retry Scope Kontaktperson" sap:VirtualizedContainerService.HintSize="492,256" sap2010:WorkflowViewState.IdRef="RetryScope_3" NumberOfRetries="3">
+                  <ui:RetryScope DisplayName="Retry Scope Kontaktperson" sap:VirtualizedContainerService.HintSize="528,1143" sap2010:WorkflowViewState.IdRef="RetryScope_3" NumberOfRetries="3">
                     <ui:RetryScope.ActivityBody>
                       <ActivityAction>
-                        <Sequence DisplayName="Sequence Kontaktperson" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                        <Sequence DisplayName="Sequence Kontaktperson" sap:VirtualizedContainerService.HintSize="486,888" sap2010:WorkflowViewState.IdRef="Sequence_34">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <pg:Search DisplayName="Private: Search Kontaktperson " sap:VirtualizedContainerService.HintSize="388,398" sap2010:WorkflowViewState.IdRef="Search_11" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Kontaktperson 9 § p 4" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="19" out_ResultFound="[SearchResultFound]">
+                          <TryCatch DisplayName="Try 19" sap:VirtualizedContainerService.HintSize="438,626" sap2010:WorkflowViewState.IdRef="TryCatch_4">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                          </pg:Search>
-                          <ui:CheckTrue DisplayName="Check True SearchResultFound Kontaktperson" ErrorMessage="No result was found." Expression="[SearchResultFound]" sap:VirtualizedContainerService.HintSize="388,129" sap2010:WorkflowViewState.IdRef="CheckTrue_2" />
+                            <TryCatch.Try>
+                              <pg:Search DisplayName="Private: Search Kontaktperson " sap:VirtualizedContainerService.HintSize="284,398" sap2010:WorkflowViewState.IdRef="Search_11" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Kontaktperson 9 § p 4" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="19" out_ResultFound="[SearchResultFound]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </pg:Search>
+                            </TryCatch.Try>
+                            <TryCatch.Catches>
+                              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,21" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ActivityAction x:TypeArguments="s:Exception">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                  </ActivityAction.Argument>
+                                  <Sequence sap:VirtualizedContainerService.HintSize="416,64" sap2010:WorkflowViewState.IdRef="Sequence_405">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_308">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Boolean">[SearchResultFound]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,92" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Warn" Message="[&quot;Sökning med 19 misslyckades, testar 20: &quot; + exception.Message]" />
+                                  </Sequence>
+                                </ActivityAction>
+                              </Catch>
+                            </TryCatch.Catches>
+                          </TryCatch>
+                          <If Condition="[Not SearchResultFound]" DisplayName="If no result with 19" sap:VirtualizedContainerService.HintSize="438,52" sap2010:WorkflowViewState.IdRef="If_114">
+                            <If.Then>
+                              <pg:Search DisplayName="Private: Search Kontaktperson " sap:VirtualizedContainerService.HintSize="284,398" sap2010:WorkflowViewState.IdRef="Search_17" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Kontaktperson 9 § p 4" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="20" out_ResultFound="[SearchResultFound]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </pg:Search>
+                            </If.Then>
+                          </If>
+                          <ui:CheckTrue DisplayName="Check True SearchResultFound Kontaktperson" ErrorMessage="No result was found." Expression="[SearchResultFound]" sap:VirtualizedContainerService.HintSize="438,52" sap2010:WorkflowViewState.IdRef="CheckTrue_2" />
                         </Sequence>
                       </ActivityAction>
                     </ui:RetryScope.ActivityBody>
@@ -284,11 +418,11 @@
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:RetryScope>
-                  <If Condition="[SearchResultFound]" DisplayName="If SearchResultFound Kontaktperson" sap:VirtualizedContainerService.HintSize="492,380" sap2010:WorkflowViewState.IdRef="If_9">
+                  <If Condition="[SearchResultFound]" DisplayName="If SearchResultFound Kontaktperson" sap:VirtualizedContainerService.HintSize="528,52" sap2010:WorkflowViewState.IdRef="If_9">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -296,13 +430,13 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Get Table Kontaktperson" sap:VirtualizedContainerService.HintSize="450,191" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                      <Sequence DisplayName="Get Table Kontaktperson" sap:VirtualizedContainerService.HintSize="416,174" sap2010:WorkflowViewState.IdRef="Sequence_35">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <pg1:Get_Table DisplayName="Private: Get Table Kontaktperson" sap:VirtualizedContainerService.HintSize="388,80" sap2010:WorkflowViewState.IdRef="Get_Table_6" in_FilePathToApplication="[FilePathToApplication]" out_dt="[Procapita_Table]" />
+                        <pg1:Get_Table DisplayName="Private: Get Table Kontaktperson" sap:VirtualizedContainerService.HintSize="368,80" sap2010:WorkflowViewState.IdRef="Get_Table_6" in_FilePathToApplication="[FilePathToApplication]" out_dt="[Procapita_Table]" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
@@ -316,36 +450,83 @@
                     </If.Else>
                   </If>
                 </Sequence>
-                <Sequence x:Key="Korttidsvistelse hos stödfamilj" DisplayName="Get Stödfamilj" sap:VirtualizedContainerService.HintSize="450,255" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                <Sequence x:Key="Korttidsvistelse hos stödfamilj" DisplayName="Get Stödfamilj" sap:VirtualizedContainerService.HintSize="416,64" sap2010:WorkflowViewState.IdRef="Sequence_41">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="x:Boolean" Name="SearchResultFound" />
                     <Variable x:TypeArguments="x:Int32" Name="EmptyRowIndex" />
                   </Sequence.Variables>
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:RetryScope DisplayName="Retry Scope Search Stödfamilj" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="RetryScope_16" NumberOfRetries="3">
+                  <ui:RetryScope DisplayName="Retry Scope Search Stödfamilj" sap:VirtualizedContainerService.HintSize="484,25" sap2010:WorkflowViewState.IdRef="RetryScope_16" NumberOfRetries="3">
                     <ui:RetryScope.ActivityBody>
                       <ActivityAction>
-                        <Sequence DisplayName="Action Search Stödfamilj" sap:VirtualizedContainerService.HintSize="450,678" sap2010:WorkflowViewState.IdRef="Sequence_397">
+                        <Sequence DisplayName="Action Search Stödfamilj" sap:VirtualizedContainerService.HintSize="570,1404" sap2010:WorkflowViewState.IdRef="Sequence_397">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               <x:Boolean x:Key="IsPinned">False</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <pg:Search DisplayName="Private: Search Stödfamilj " sap:VirtualizedContainerService.HintSize="388,398" sap2010:WorkflowViewState.IdRef="Search_13" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Korttidsvistelse 9 § p 6" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="19" out_ResultFound="[SearchResultFound]">
-                            <sap:WorkflowViewStateService.ViewState>
-                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                              </scg:Dictionary>
-                            </sap:WorkflowViewStateService.ViewState>
-                          </pg:Search>
-                          <ui:CheckTrue DisplayName="Check True SearchResultFound Avlösare" ErrorMessage="No result was found." Expression="[SearchResultFound]" sap:VirtualizedContainerService.HintSize="388,129" sap2010:WorkflowViewState.IdRef="CheckTrue_5" />
+                          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="522,532" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+                            <TryCatch.Try>
+                              <pg:Search DisplayName="Private: Search Stödfamilj " sap:VirtualizedContainerService.HintSize="284,398" sap2010:WorkflowViewState.IdRef="Search_13" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Korttidsvistelse 9 § p 6" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="19" out_ResultFound="[SearchResultFound]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </pg:Search>
+                            </TryCatch.Try>
+                            <TryCatch.Catches>
+                              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="488,369" sap2010:WorkflowViewState.IdRef="Catch`1_5">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ActivityAction x:TypeArguments="s:Exception">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                  </ActivityAction.Argument>
+                                  <Sequence sap:VirtualizedContainerService.HintSize="482,300" sap2010:WorkflowViewState.IdRef="Sequence_406">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_309">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Boolean">[SearchResultFound]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,92" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Sökning med 19 misslyckades, testar 20: &quot; + exception.Message]" />
+                                  </Sequence>
+                                </ActivityAction>
+                              </Catch>
+                            </TryCatch.Catches>
+                          </TryCatch>
+                          <If Condition="[Not SearchResultFound]" DisplayName="If no result with 19" sap:VirtualizedContainerService.HintSize="522,585" sap2010:WorkflowViewState.IdRef="If_115">
+                            <If.Then>
+                              <pg:Search DisplayName="Private: Search Stödfamilj " sap:VirtualizedContainerService.HintSize="284,398" sap2010:WorkflowViewState.IdRef="Search_19" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Korttidsvistelse 9 § p 6" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="20" out_ResultFound="[SearchResultFound]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </pg:Search>
+                            </If.Then>
+                          </If>
+                          <ui:CheckTrue DisplayName="Check True SearchResultFound Avlösare" ErrorMessage="No result was found." Expression="[SearchResultFound]" sap:VirtualizedContainerService.HintSize="484,129" sap2010:WorkflowViewState.IdRef="CheckTrue_5" />
                         </Sequence>
                       </ActivityAction>
                     </ui:RetryScope.ActivityBody>
@@ -359,21 +540,21 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:RetryScope>
-                  <If Condition="[SearchResultFound]" DisplayName="If SearchResultFound Stödfamilj" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="If_110">
+                  <If Condition="[SearchResultFound]" DisplayName="If SearchResultFound Stödfamilj" sap:VirtualizedContainerService.HintSize="484,363" sap2010:WorkflowViewState.IdRef="If_110">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Get Table Stödfamilj" sap:VirtualizedContainerService.HintSize="450,191" sap2010:WorkflowViewState.IdRef="Sequence_398">
+                      <Sequence DisplayName="Get Table Stödfamilj" sap:VirtualizedContainerService.HintSize="416,174" sap2010:WorkflowViewState.IdRef="Sequence_398">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <pg1:Get_Table DisplayName="Private: Get Table Stödfamilj" sap:VirtualizedContainerService.HintSize="388,80" sap2010:WorkflowViewState.IdRef="Get_Table_8" in_FilePathToApplication="[FilePathToApplication]" out_dt="[Procapita_Table]" />
+                        <pg1:Get_Table DisplayName="Private: Get Table Stödfamilj" sap:VirtualizedContainerService.HintSize="368,80" sap2010:WorkflowViewState.IdRef="Get_Table_8" in_FilePathToApplication="[FilePathToApplication]" out_dt="[Procapita_Table]" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
@@ -387,7 +568,7 @@
                     </If.Else>
                   </If>
                 </Sequence>
-                <Sequence x:Key="Ledsagarservice LSS" DisplayName="Get Ledsagarservice " sap:VirtualizedContainerService.HintSize="554,961" sap2010:WorkflowViewState.IdRef="Sequence_45">
+                <Sequence x:Key="Ledsagarservice LSS" DisplayName="Get Ledsagarservice " sap:VirtualizedContainerService.HintSize="416,64" sap2010:WorkflowViewState.IdRef="Sequence_45">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="x:Boolean" Name="SearchResultFound" />
                     <Variable x:TypeArguments="x:Int32" Name="EmptyRowIndex" />
@@ -398,28 +579,75 @@
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:RetryScope DisplayName="Retry Scope Search Ledsagarservice" sap:VirtualizedContainerService.HintSize="492,430" sap2010:WorkflowViewState.IdRef="RetryScope_5" NumberOfRetries="3">
+                  <ui:RetryScope DisplayName="Retry Scope Search Ledsagarservice" sap:VirtualizedContainerService.HintSize="612,25" sap2010:WorkflowViewState.IdRef="RetryScope_5" NumberOfRetries="3">
                     <ui:RetryScope.ActivityBody>
                       <ActivityAction>
-                        <Sequence DisplayName=" Search Ledsagarservice" sap:VirtualizedContainerService.HintSize="450,255" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                        <Sequence DisplayName=" Search Ledsagarservice" sap:VirtualizedContainerService.HintSize="570,1404" sap2010:WorkflowViewState.IdRef="Sequence_42">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               <x:Boolean x:Key="IsPinned">False</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <pg:Search DisplayName="Private: Search Ledsagarservice" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="Search_4" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Ledsagarservice 9 § p 3" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="19" out_ResultFound="[SearchResultFound]">
+                          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="522,532" sap2010:WorkflowViewState.IdRef="TryCatch_6">
+                            <TryCatch.Try>
+                              <pg:Search DisplayName="Private: Search Ledsagarservice" sap:VirtualizedContainerService.HintSize="284,398" sap2010:WorkflowViewState.IdRef="Search_4" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Ledsagarservice 9 § p 3" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="19" out_ResultFound="[SearchResultFound]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </pg:Search>
+                            </TryCatch.Try>
+                            <TryCatch.Catches>
+                              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="488,369" sap2010:WorkflowViewState.IdRef="Catch`1_6">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ActivityAction x:TypeArguments="s:Exception">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                  </ActivityAction.Argument>
+                                  <Sequence sap:VirtualizedContainerService.HintSize="482,300" sap2010:WorkflowViewState.IdRef="Sequence_407">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_310">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Boolean">[SearchResultFound]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,92" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Warn" Message="[&quot;Sökning med 19 misslyckades, testar 20: &quot; + exception.Message]" />
+                                  </Sequence>
+                                </ActivityAction>
+                              </Catch>
+                            </TryCatch.Catches>
+                          </TryCatch>
+                          <If Condition="[Not SearchResultFound]" DisplayName="If no result with 19" sap:VirtualizedContainerService.HintSize="522,585" sap2010:WorkflowViewState.IdRef="If_116">
+                            <If.Then>
+                              <pg:Search DisplayName="Private: Search Ledsagarservice" sap:VirtualizedContainerService.HintSize="284,398" sap2010:WorkflowViewState.IdRef="Search_21" in_BirthDate="*" in_FilePathToApplication="[FilePathToApplication]" in_FromDate="[DateFrom]" in_Insatskategori="LSS Ledsagarservice 9 § p 3" in_Resursregister="Uppdragstagare" in_TomDate="[DateTo]" in_YearOfBirth="20" out_ResultFound="[SearchResultFound]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </pg:Search>
+                            </If.Then>
+                          </If>
+                          <ui:CheckTrue DisplayName="Check True SearchResultFound Ledsagarservice" ErrorMessage="No result was found." Expression="[SearchResultFound]" sap:VirtualizedContainerService.HintSize="484,129" sap2010:WorkflowViewState.IdRef="CheckTrue_4">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                              </scg:Dictionary>
-                            </sap:WorkflowViewStateService.ViewState>
-                          </pg:Search>
-                          <ui:CheckTrue DisplayName="Check True SearchResultFound Ledsagarservice" ErrorMessage="No result was found." Expression="[SearchResultFound]" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="CheckTrue_4">
-                            <sap:WorkflowViewStateService.ViewState>
-                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
@@ -432,12 +660,12 @@
                     </ui:RetryScope.Condition>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:RetryScope>
-                  <If Condition="[SearchResultFound]" DisplayName="If SearchResultFound Ledsagarservice" sap:VirtualizedContainerService.HintSize="492,380" sap2010:WorkflowViewState.IdRef="If_11">
+                  <If Condition="[SearchResultFound]" DisplayName="If SearchResultFound Ledsagarservice" sap:VirtualizedContainerService.HintSize="612,363" sap2010:WorkflowViewState.IdRef="If_11">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -445,13 +673,13 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Get Table Ledsagarservice" sap:VirtualizedContainerService.HintSize="450,191" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                      <Sequence DisplayName="Get Table Ledsagarservice" sap:VirtualizedContainerService.HintSize="416,174" sap2010:WorkflowViewState.IdRef="Sequence_43">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <pg1:Get_Table DisplayName="Private: Get Table Ledsagarservice" sap:VirtualizedContainerService.HintSize="388,80" sap2010:WorkflowViewState.IdRef="Get_Table_1" in_FilePathToApplication="[FilePathToApplication]" out_dt="[Procapita_Table]" />
+                        <pg1:Get_Table DisplayName="Private: Get Table Ledsagarservice" sap:VirtualizedContainerService.HintSize="368,80" sap2010:WorkflowViewState.IdRef="Get_Table_1" in_FilePathToApplication="[FilePathToApplication]" out_dt="[Procapita_Table]" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
@@ -466,7 +694,7 @@
                   </If>
                 </Sequence>
               </Switch>
-              <Assign DisplayName="Assign io_DictProcapitaTables" sap:VirtualizedContainerService.HintSize="594,82" sap2010:WorkflowViewState.IdRef="Assign_306">
+              <Assign DisplayName="Assign io_DictProcapitaTables" sap:VirtualizedContainerService.HintSize="664,52" sap2010:WorkflowViewState.IdRef="Assign_306">
                 <Assign.To>
                   <OutArgument x:TypeArguments="sd:DataTable">[io_DictProcapitaTables(DictionaryKey)]</OutArgument>
                 </Assign.To>
@@ -480,15 +708,15 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </Assign>
-              <If Condition="[Procapita_Table Is Nothing OrElse Procapita_Table.Rows.Count = 0]" DisplayName="If No rows or table" sap:VirtualizedContainerService.HintSize="594,325" sap2010:WorkflowViewState.IdRef="If_111">
+              <If Condition="[Procapita_Table Is Nothing OrElse Procapita_Table.Rows.Count = 0]" DisplayName="If No rows or table" sap:VirtualizedContainerService.HintSize="664,52" sap2010:WorkflowViewState.IdRef="If_111">
                 <If.Then>
-                  <Sequence DisplayName="Throw No Rows" sap:VirtualizedContainerService.HintSize="450,136" sap2010:WorkflowViewState.IdRef="Sequence_401">
+                  <Sequence DisplayName="Throw No Rows" sap:VirtualizedContainerService.HintSize="416,119" sap2010:WorkflowViewState.IdRef="Sequence_401">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Throw DisplayName="Throw No Rows" Exception="[New BusinessRuleException(&quot;Kunde inte hitta något resultat i Procapita för &quot; + ReportType + &quot; i perioden: &quot; + DateFrom + &quot;-&quot; + DateTo + &quot;.&quot;)]" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="Throw_30" />
+                    <Throw DisplayName="Throw No Rows" Exception="[New BusinessRuleException(&quot;Kunde inte hitta något resultat i Procapita för &quot; + ReportType + &quot; i perioden: &quot; + DateFrom + &quot;-&quot; + DateTo + &quot;.&quot;)]" sap:VirtualizedContainerService.HintSize="368,25" sap2010:WorkflowViewState.IdRef="Throw_30" />
                   </Sequence>
                 </If.Then>
                 <If.Else>
@@ -515,7 +743,7 @@
         </If>
       </TryCatch.Try>
       <TryCatch.Catches>
-        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="696,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="752,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -526,7 +754,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Throw DisplayName="Throw No Result" Exception="[New SystemException(&quot;Inget resultat hittades i Procapita.&quot;)]" sap:VirtualizedContainerService.HintSize="200,25" sap2010:WorkflowViewState.IdRef="Throw_31" />
+            <Throw DisplayName="Throw No Result" Exception="[New SystemException(&quot;Inget resultat hittades i Procapita (&quot; + ReportType + &quot;): &quot; + exception.Message, exception)]" sap:VirtualizedContainerService.HintSize="200,25" sap2010:WorkflowViewState.IdRef="Throw_31" />
           </ActivityAction>
         </Catch>
       </TryCatch.Catches>
