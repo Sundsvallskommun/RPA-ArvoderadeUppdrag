@@ -193,7 +193,7 @@
       <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap:VirtualizedContainerService.HintSize="1778,2216" sap2010:WorkflowViewState.IdRef="Sequence_326">
+  <Sequence sap:VirtualizedContainerService.HintSize="1138,3587" sap2010:WorkflowViewState.IdRef="Sequence_326">
     <Sequence.Variables>
       <Variable x:TypeArguments="ss:SecureString" Name="OePPassword" />
       <Variable x:TypeArguments="x:String" Name="OePUsername" />
@@ -202,13 +202,15 @@
       <Variable x:TypeArguments="x:String" Name="DomainUrl" />
       <Variable x:TypeArguments="x:String" Name="DomainId" />
       <Variable x:TypeArguments="ss:SecureString" Name="ApiKey" />
+      <Variable x:TypeArguments="x:String" Name="ClientCertPath" />
+      <Variable x:TypeArguments="ss:SecureString" Name="ClientCertPassword" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="636,2193" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="486,3564" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Variables>
         <Variable x:TypeArguments="x:String" Name="InternalMessage" />
       </TryCatch.Variables>
@@ -219,7 +221,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="634,1874" sap2010:WorkflowViewState.IdRef="Sequence_1">
+        <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="484,3250" sap2010:WorkflowViewState.IdRef="Sequence_1">
           <Sequence.Variables>
             <Variable x:TypeArguments="sxl:XNamespace" Default="[&quot;http://www.oeplatform.org/version/2.0/schemas/flowinstance&quot;]" Name="FlowInstance" />
             <Variable x:TypeArguments="x:String" Name="FilePathToApplication" />
@@ -269,18 +271,18 @@
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="600,179" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
-          <Sequence DisplayName="Sequence Init Vars From Config" sap:VirtualizedContainerService.HintSize="600,61" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
+          <Sequence DisplayName="Sequence Init Vars From Config" sap:VirtualizedContainerService.HintSize="450,1644" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="Cred_NA_LifeCareECApiKey" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Assign DisplayName="Assign Environment" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign DisplayName="Assign Environment" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[Environment]</OutArgument>
               </Assign.To>
@@ -294,7 +296,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign ApplicationFilePath" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign DisplayName="Assign ApplicationFilePath" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_6">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[FilePathToApplication]</OutArgument>
               </Assign.To>
@@ -308,7 +310,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign ProcentagesOk" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_15">
+            <Assign DisplayName="Assign ProcentagesOk" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_15">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:Double">[PercentOk]</OutArgument>
               </Assign.To>
@@ -322,7 +324,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign OePUrl" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_43">
+            <Assign DisplayName="Assign OePUrl" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_43">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[OePUrl]</OutArgument>
               </Assign.To>
@@ -336,7 +338,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign FlowInstance" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_44">
+            <Assign DisplayName="Assign FlowInstance" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_44">
               <Assign.To>
                 <OutArgument x:TypeArguments="sxl:XNamespace">[FlowInstance]</OutArgument>
               </Assign.To>
@@ -350,7 +352,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign FilePathToReportedHours" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_46">
+            <Assign DisplayName="Assign FilePathToReportedHours" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_46">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[FolderPathToReportedHours]</OutArgument>
               </Assign.To>
@@ -364,7 +366,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign MaximumPrivateExpense" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_231">
+            <Assign DisplayName="Assign MaximumPrivateExpense" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_231">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:Double">[MaximumPrivateExpense]</OutArgument>
               </Assign.To>
@@ -378,7 +380,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign Cred_NA_OeP" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_312">
+            <Assign DisplayName="Assign Cred_NA_OeP" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_312">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[Cred_NA_OeP]</OutArgument>
               </Assign.To>
@@ -392,7 +394,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign Cred_NA_LifeCareECApiKey" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_340">
+            <Assign DisplayName="Assign Cred_NA_LifeCareECApiKey" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_340">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[Cred_NA_LifeCareECApiKey]</OutArgument>
               </Assign.To>
@@ -406,7 +408,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign FolderPathToCopies" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_314">
+            <Assign DisplayName="Assign FolderPathToCopies" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_314">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[FolderPathToCopies]</OutArgument>
               </Assign.To>
@@ -420,7 +422,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign FolderPathToReceipt" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_318">
+            <Assign DisplayName="Assign FolderPathToReceipt" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_318">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[FolderPathToReceipt]</OutArgument>
               </Assign.To>
@@ -434,7 +436,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign OkNrOfMonthBack" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_334">
+            <Assign DisplayName="Assign OkNrOfMonthBack" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_334">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:Int32">[OkNrOfMonthBack]</OutArgument>
               </Assign.To>
@@ -448,7 +450,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign DomainUrl" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_338">
+            <Assign DisplayName="Assign DomainUrl" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_338">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[DomainUrl]</OutArgument>
               </Assign.To>
@@ -462,7 +464,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign DomainId" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Assign_339">
+            <Assign DisplayName="Assign DomainId" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_339">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[DomainId]</OutArgument>
               </Assign.To>
@@ -476,13 +478,28 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <ui:GetRobotCredential TimeoutMS="{x:Null}" Username="{x:Null}" AssetName="Cred_NA_LifeCareECApiKeyLASSEBeslutsstöd" CacheStrategy="None" DisplayName="Get Credential LifeCareECApiKey" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="GetRobotCredential_7" Password="[ApiKey]" />
+            <Assign DisplayName="Assign ClientCertPath" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_341">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[ClientCertPath]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config("ClientCertPath").ToString]</InArgument>
+              </Assign.Value>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </Assign>
+            <ui:GetRobotCredential TimeoutMS="{x:Null}" Username="{x:Null}" AssetName="Cred_NA_ClientCert" CacheStrategy="None" DisplayName="Get Credential Cred_NA_ClientCert" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_7" Password="[ClientCertPassword]" />
+            <ui:GetRobotCredential TimeoutMS="{x:Null}" Username="{x:Null}" AssetName="Cred_NA_LifeCareECApiKeyLASSEBeslutsstöd" CacheStrategy="None" DisplayName="Get Credential LifeCareECApiKey" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="GetRobotCredential_8" Password="[ApiKey]" />
           </Sequence>
-          <If sap2010:Annotation.AnnotationText="Not Environment.ToUpper.Equals(&quot;TEST&quot;)" Condition="[Not Environment.ToUpper.Equals(&quot;TEST&quot;)]" DisplayName="Get XML" sap:VirtualizedContainerService.HintSize="600,224" sap2010:WorkflowViewState.IdRef="If_2">
+          <If sap2010:Annotation.AnnotationText="Not Environment.ToUpper.Equals(&quot;TEST&quot;)" Condition="[Environment.ToUpper.Equals(&quot;TEST&quot;)]" DisplayName="Get XML" sap:VirtualizedContainerService.HintSize="450,88" sap2010:WorkflowViewState.IdRef="If_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
@@ -494,7 +511,7 @@
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Assign DisplayName="Assign CaseID" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign DisplayName="Assign CaseID" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_2">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:Int32">[CaseID]</OutArgument>
                   </Assign.To>
@@ -507,8 +524,8 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                 </Assign>
-                <ui:GetRobotCredential AssetName="[Cred_NA_OeP]" CacheStrategy="None" DisplayName="Private: Get Credential" sap:VirtualizedContainerService.HintSize="416,180" sap2010:WorkflowViewState.IdRef="GetRobotCredential_4" Password="[OePPassword]" TimeoutMS="5000" Username="[OePUsername]" />
-                <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+                <ui:GetRobotCredential AssetName="[Cred_NA_OeP]" CacheStrategy="None" DisplayName="Private: Get Credential" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_4" Password="[OePPassword]" TimeoutMS="5000" Username="[OePUsername]" />
+                <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="RetryScope_1">
                   <ui:RetryScope.ActivityBody>
                     <ActivityAction>
                       <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_6">
@@ -535,27 +552,27 @@
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence DisplayName="Get Test XML Data" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <Sequence DisplayName="Get Test XML Data" sap:VirtualizedContainerService.HintSize="450,968" sap2010:WorkflowViewState.IdRef="Sequence_5">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="x:String" Name="XMLAsString" />
                 </Sequence.Variables>
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Started Process&quot;]" />
-                <ui:ReadTextFile File="{x:Null}" Content="[XMLAsString]" DisplayName="Read XML Text File" Encoding="ISO-8859-1" FileName="C:/Users/the12lun/Desktop/Månadsrapport för uppdragstagare LSS - RPA - 5001 - 19770101TF12.xml" sap:VirtualizedContainerService.HintSize="416,128" sap2010:WorkflowViewState.IdRef="ReadTextFile_1">
+                <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Started Process&quot;]" />
+                <ui:ReadTextFile File="{x:Null}" Content="[XMLAsString]" DisplayName="Read XML Text File" Encoding="ISO-8859-1" FileName="C:/Users/the12lun/Desktop/Månadsrapport för uppdragstagare LSS - 321822.xml" sap:VirtualizedContainerService.HintSize="416,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                 </ui:ReadTextFile>
-                <ui:DeserializeXml DisplayName="Deserialize XML" sap:VirtualizedContainerService.HintSize="416,96" sap2010:WorkflowViewState.IdRef="DeserializeXml_1" XMLDocument="[CaseXMLData]" XMLString="[XMLAsString]" />
-                <ui:LogMessage DisplayName="Log Message Test Data" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Gotten test XML data&quot;]" />
-                <Assign DisplayName="Assign CaseID" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="Assign_45">
+                <ui:DeserializeXml DisplayName="Deserialize XML" sap:VirtualizedContainerService.HintSize="416,92" sap2010:WorkflowViewState.IdRef="DeserializeXml_1" XMLDocument="[CaseXMLData]" XMLString="[XMLAsString]" />
+                <ui:LogMessage DisplayName="Log Message Test Data" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Gotten test XML data&quot;]" />
+                <Assign DisplayName="Assign CaseID" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_45">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:Int32">[CaseID]</OutArgument>
                   </Assign.To>
@@ -569,45 +586,11 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                 </Assign>
-                <ui:GetRobotCredential AssetName="Cred_NA_OeP" CacheStrategy="None" DisplayName="Private: Get Credential" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_5" Password="[OePPassword]" TimeoutMS="5000" Username="[OePUsername]" />
+                <ui:GetRobotCredential AssetName="Cred_NA_OeP" CacheStrategy="None" DisplayName="Private: Get Credential" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="GetRobotCredential_5" Password="[OePPassword]" TimeoutMS="5000" Username="[OePUsername]" />
               </Sequence>
             </If.Else>
           </If>
-          <Sequence DisplayName="Set Robot To Case Manages " sap:VirtualizedContainerService.HintSize="600,61" sap2010:WorkflowViewState.IdRef="Sequence_452">
-            <Sequence.Variables>
-              <Variable x:TypeArguments="x:Int32" Name="ResultCode" />
-              <Variable x:TypeArguments="scg:List(x:String)" Name="ManagerIDList" />
-            </Sequence.Variables>
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-            <oc:Add_Managers ExternalID="{x:Null}" ExternalIDSystem="{x:Null}" Headers="{x:Null}" ManagersGroupNames="{x:Null}" Success="{x:Null}" setManagersReturn="{x:Null}" CaseID="[CaseID]" DisplayName="Add Robot As Manager" DomainURL="[in_Config(&quot;OeP_URL&quot;).ToString.Trim.Replace(&quot;login2&quot;,&quot;api/callback&quot;)]" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Add_Managers_3" ManagersAsUserID="[new list(of String) from {OePUsername}]" NumberOfTries="1" Password="[OePPassword]" RequestTimeout="15000" StatusCode="[ResultCode]" Username="[OePUsername]">
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-            </oc:Add_Managers>
-            <If Condition="[ResultCode = 200]" DisplayName="If API Call Is OK" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="If_35">
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-              <If.Then>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;Tilllägg av handläggare lyckades&quot;]" />
-              </If.Then>
-              <If.Else>
-                <Throw DisplayName="Throw SE" Exception="[new System.Exception(&quot;API call went wrong&quot;)]" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="Throw_3" />
-              </If.Else>
-            </If>
-          </Sequence>
-          <Sequence DisplayName="Get Values From XML And Counting Total Hours" sap:VirtualizedContainerService.HintSize="600,61" sap2010:WorkflowViewState.IdRef="Sequence_65">
+          <Sequence DisplayName="Get Values From XML And Counting Total Hours" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Sequence_65">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="ReliefServiceTask" />
               <Variable x:TypeArguments="sd:DataTable" Name="ResultAsDataTable" />
@@ -621,7 +604,7 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Assign DisplayName="Assign reportType" sap:VirtualizedContainerService.HintSize="450,61" sap2010:WorkflowViewState.IdRef="Assign_10">
+            <Assign DisplayName="Assign reportType" sap:VirtualizedContainerService.HintSize="478,175" sap2010:WorkflowViewState.IdRef="Assign_10">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[ReportType]</OutArgument>
               </Assign.To>
@@ -634,7 +617,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Assign reportType To Match Excel Sheets" sap:VirtualizedContainerService.HintSize="450,61" sap2010:WorkflowViewState.IdRef="Assign_287">
+            <Assign DisplayName="Assign reportType To Match Excel Sheets" sap:VirtualizedContainerService.HintSize="478,175" sap2010:WorkflowViewState.IdRef="Assign_287">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[ReportType]</OutArgument>
               </Assign.To>
@@ -647,7 +630,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <ui:MultipleAssign DisplayName="Private: Multiple Assign" sap:VirtualizedContainerService.HintSize="450,61" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
+            <ui:MultipleAssign DisplayName="Private: Multiple Assign" sap:VirtualizedContainerService.HintSize="478,459" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_8">
@@ -759,12 +742,12 @@
               </ui:MultipleAssign.AssignOperations>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:MultipleAssign>
-            <Sequence DisplayName="Check if name more than 1 char" sap:VirtualizedContainerService.HintSize="450,52" sap2010:WorkflowViewState.IdRef="Sequence_424">
+            <Sequence DisplayName="Check if name more than 1 char" sap:VirtualizedContainerService.HintSize="478,48" sap2010:WorkflowViewState.IdRef="Sequence_424">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -800,7 +783,41 @@
               </If>
             </Sequence>
           </Sequence>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="SetDates - Invoke Workflow File (LifeCare\SetDates.xaml)" sap:VirtualizedContainerService.HintSize="600,186" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="LifeCare\SetDates.xaml">
+          <Sequence DisplayName="Set Robot To Case Manages " sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Sequence_452">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:Int32" Name="ResultCode" />
+              <Variable x:TypeArguments="scg:List(x:String)" Name="ManagerIDList" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <oc:Add_Managers ExternalID="{x:Null}" ExternalIDSystem="{x:Null}" Headers="{x:Null}" ManagersGroupNames="{x:Null}" Success="{x:Null}" setManagersReturn="{x:Null}" CaseID="[CaseID]" DisplayName="Add Robot As Manager" DomainURL="[in_Config(&quot;OeP_URL&quot;).ToString.Trim.Replace(&quot;login2&quot;,&quot;api/callback&quot;)]" sap:VirtualizedContainerService.HintSize="416,61" sap2010:WorkflowViewState.IdRef="Add_Managers_3" ManagersAsUserID="[new list(of String) from {OePUsername}]" NumberOfTries="1" Password="[OePPassword]" RequestTimeout="15000" StatusCode="[ResultCode]" Username="[OePUsername]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </oc:Add_Managers>
+            <If Condition="[ResultCode = 200]" DisplayName="If API Call Is OK" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="If_35">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;Tilllägg av handläggare lyckades&quot;]" />
+              </If.Then>
+              <If.Else>
+                <Throw DisplayName="Throw SE" Exception="[new System.Exception(&quot;API call went wrong&quot;)]" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="Throw_3" />
+              </If.Else>
+            </If>
+          </Sequence>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="SetDates - Invoke Workflow File (LifeCare\SetDates.xaml)" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="LifeCare\SetDates.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="in_FolderPathToCopies">[FolderPathToCopies]</InArgument>
               <OutArgument x:TypeArguments="x:String" x:Key="out_FilePathToExcelFile">[FilePathToExcelFile]</OutArgument>
@@ -820,7 +837,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:InvokeWorkflowFile>
-          <If sap2010:Annotation.AnnotationText="Orginal: DateTime.TryParseExact(DateFrom, &quot;yyyyMMdd&quot;, Nothing, Globalization.DateTimeStyles.None, New DateTime) AndAlso &#xA;DateTime.ParseExact(DateFrom, &quot;yyyyMMdd&quot;, Nothing) &lt; DateTime.Now.AddMonths(-OkNrOfMonthBack)" Condition="[DateTime.TryParseExact(DateFrom, &quot;yyyyMMdd&quot;, Nothing, Globalization.DateTimeStyles.None, New DateTime) AndAlso &#xA;DateTime.ParseExact(DateFrom, &quot;yyyyMMdd&quot;, Nothing) &lt; New DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(-OkNrOfMonthBack)]" DisplayName="If Older than 3 month" sap:VirtualizedContainerService.HintSize="600,187" sap2010:WorkflowViewState.IdRef="If_127">
+          <If sap2010:Annotation.AnnotationText="Orginal: DateTime.TryParseExact(DateFrom, &quot;yyyyMMdd&quot;, Nothing, Globalization.DateTimeStyles.None, New DateTime) AndAlso &#xA;DateTime.ParseExact(DateFrom, &quot;yyyyMMdd&quot;, Nothing) &lt; DateTime.Now.AddMonths(-OkNrOfMonthBack)" Condition="[DateTime.TryParseExact(DateFrom, &quot;yyyyMMdd&quot;, Nothing, Globalization.DateTimeStyles.None, New DateTime) AndAlso &#xA;DateTime.ParseExact(DateFrom, &quot;yyyyMMdd&quot;, Nothing) &lt; New DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(-OkNrOfMonthBack)]" DisplayName="If Older than 3 month" sap:VirtualizedContainerService.HintSize="450,183" sap2010:WorkflowViewState.IdRef="If_127">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -850,7 +867,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="600,61" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="CommentOut_2">
             <ui:CommentOut.Body>
               <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_458">
                 <sap:WorkflowViewStateService.ViewState>
@@ -881,10 +898,10 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:CommentOut>
-          <Sequence DisplayName="Get And Check LifeCare data" sap:VirtualizedContainerService.HintSize="600,61" sap2010:WorkflowViewState.IdRef="Sequence_393">
+          <Sequence DisplayName="Get And Check LifeCare data" sap:VirtualizedContainerService.HintSize="450,610" sap2010:WorkflowViewState.IdRef="Sequence_393">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
@@ -904,7 +921,7 @@
                 <InArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[If(io_DictLifeCareTables IsNot Nothing, io_DictLifeCareTables, New Dictionary(Of String, DataTable))]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="GetDataFromLifeCare - Invoke Workflow File (LifeCare\GetDataFromLifeCare.xaml)" sap:VirtualizedContainerService.HintSize="416,173" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="LifeCare\GetDataFromLifeCare.xaml">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="GetDataFromLifeCare - Invoke Workflow File (LifeCare\GetDataFromLifeCare.xaml)" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="LifeCare\GetDataFromLifeCare.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:String" x:Key="in_CpDomainUrl">[DomainUrl]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="in_cookie" />
@@ -915,6 +932,8 @@
                 <InArgument x:TypeArguments="x:String" x:Key="in_DomainUrl">[DomainUrl]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="in_DomainId">[DomainId]</InArgument>
                 <InArgument x:TypeArguments="ss:SecureString" x:Key="in_ApiKey">[ApiKey]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ClientCertPath">[ClientCertPath]</InArgument>
+                <InArgument x:TypeArguments="ss:SecureString" x:Key="in_ClientCertPassword">[ClientCertPassword]</InArgument>
                 <InOutArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" x:Key="io_DictLifeCareTables">[io_DictLifeCareTables]</InOutArgument>
               </ui:InvokeWorkflowFile.Arguments>
               <sap:WorkflowViewStateService.ViewState>
@@ -925,7 +944,7 @@
               </sap:WorkflowViewStateService.ViewState>
             </ui:InvokeWorkflowFile>
           </Sequence>
-          <Flowchart sap:VirtualizedContainerService.HintSize="600,652" sap2010:WorkflowViewState.IdRef="Flowchart_1">
+          <Flowchart sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="Flowchart_1">
             <Flowchart.Variables>
               <Variable x:TypeArguments="sd:DataTable" Name="HoursAndCostOepTable" />
               <Variable x:TypeArguments="x:String" Name="PrivateExpences" />
@@ -937,7 +956,7 @@
             </Flowchart.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 <av:Point x:Key="ShapeLocation">435,15</av:Point>
                 <av:Size x:Key="ShapeSize">50,50</av:Size>
@@ -954,7 +973,7 @@
                 <FlowStep x:Name="__ReferenceID10" sap2010:WorkflowViewState.IdRef="FlowStep_3">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <av:Point x:Key="ShapeLocation">405,485</av:Point>
+                      <av:Point x:Key="ShapeLocation">405,635</av:Point>
                       <av:Size x:Key="ShapeSize">110,70</av:Size>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
@@ -969,22 +988,22 @@
               </FlowSwitch.Default>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <av:Point x:Key="ShapeLocation">430,376.5</av:Point>
+                  <av:Point x:Key="ShapeLocation">430,526.5</av:Point>
                   <av:Size x:Key="ShapeSize">60,60</av:Size>
-                  <av:PointCollection x:Key="Default">460,436.5 460,485</av:PointCollection>
-                  <av:PointCollection x:Key="Avlösarservice LSSConnector">430,406.5 400,406.5 400,410 175,410</av:PointCollection>
+                  <av:PointCollection x:Key="Default">460,586.5 460,635</av:PointCollection>
+                  <av:PointCollection x:Key="Avlösarservice LSSConnector">430,556.5 400,556.5 400,560 175,560</av:PointCollection>
                   <av:PointCollection x:Key="Case1Connector">490,406.5 520,406.5 520,400 535,400</av:PointCollection>
-                  <av:PointCollection x:Key="Kontaktperson LSSConnector">490,406.5 520,406.5 520,310 885,310</av:PointCollection>
-                  <av:PointCollection x:Key="Korttidsvistelse hos stödfamiljConnector">430,406.5 400,406.5 400,521.5 170,521.5</av:PointCollection>
-                  <av:PointCollection x:Key="Ledsagarservice LSSConnector">490,406.5 520,406.5 520,410 645,410</av:PointCollection>
+                  <av:PointCollection x:Key="Kontaktperson LSSConnector">490,556.5 520,556.5 520,460 885,460</av:PointCollection>
+                  <av:PointCollection x:Key="Korttidsvistelse hos stödfamiljConnector">430,556.5 400,556.5 400,671.5 170,671.5</av:PointCollection>
+                  <av:PointCollection x:Key="Ledsagarservice LSSConnector">490,556.5 520,556.5 520,560 645,560</av:PointCollection>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <FlowStep x:Key="Avlösarservice LSS" x:Name="__ReferenceID1" sap2010:WorkflowViewState.IdRef="FlowStep_4">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <av:Point x:Key="ShapeLocation">65,375</av:Point>
+                    <av:Point x:Key="ShapeLocation">65,525</av:Point>
                     <av:Size x:Key="ShapeSize">110,70</av:Size>
-                    <av:PointCollection x:Key="ConnectorLocation">65,410 35,410 35,724.5 420,724.5</av:PointCollection>
+                    <av:PointCollection x:Key="ConnectorLocation">65,560 35,560 35,804.5 430,804.5</av:PointCollection>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <Sequence DisplayName="Avlösarservice LSS" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_9">
@@ -1004,8 +1023,8 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="695,92" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Handles &quot; + ReportType]" />
-                  <If Condition="[OtherExpences]" DisplayName="If Throw Or Open OeP Avlösarservice " sap:VirtualizedContainerService.HintSize="695,360" sap2010:WorkflowViewState.IdRef="If_131">
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Handles &quot; + ReportType]" />
+                  <If Condition="[OtherExpences]" DisplayName="If Throw Or Open OeP Avlösarservice " sap:VirtualizedContainerService.HintSize="452,696" sap2010:WorkflowViewState.IdRef="If_131">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1013,10 +1032,10 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Throw Exception="[New BusinessRuleException(&quot;Manuell hantering krävs för att: &quot; + If(OtherExpences, &quot;Uppdragstagaren yrkar på annan ersättning. &quot;, &quot;&quot;))]" sap:VirtualizedContainerService.HintSize="200,25" sap2010:WorkflowViewState.IdRef="Throw_41" />
+                      <Throw Exception="[New BusinessRuleException(&quot;Manuell hantering krävs för att: &quot; + If(OtherExpences, &quot;Uppdragstagaren yrkar på annan ersättning. &quot;, &quot;&quot;))]" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Throw_41" />
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Etjänst Avlösarservice " sap:VirtualizedContainerService.HintSize="450,201" sap2010:WorkflowViewState.IdRef="Sequence_93">
+                      <Sequence DisplayName="Etjänst Avlösarservice " sap:VirtualizedContainerService.HintSize="450,453" sap2010:WorkflowViewState.IdRef="Sequence_93">
                         <Sequence.Variables>
                           <Variable x:TypeArguments="x:Boolean" Name="Success" />
                         </Sequence.Variables>
@@ -1026,8 +1045,8 @@
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <occ:Open_Case_To_Change_Content DisplayName="Open Case To Change Content" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="Open_Case_To_Change_Content_2" in_CaseID="[CaseID]" />
-                        <occ:Type_Into_Content_Text_Input DisplayName="Type Into Content Text Input" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="Type_Into_Content_Text_Input_3" in_CaseID="[CaseID]" in_TextInputHeader="Från uppdragssamordnare: avlösare" in_TextInputLabel="Timmar att utbetala" in_TextToInput="[HoursOrTimesToOpenEplatform]" />
+                        <occ:Open_Case_To_Change_Content DisplayName="Open Case To Change Content" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="Open_Case_To_Change_Content_2" in_CaseID="[CaseID]" />
+                        <occ:Type_Into_Content_Text_Input DisplayName="Type Into Content Text Input" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="Type_Into_Content_Text_Input_3" in_CaseID="[CaseID]" in_TextInputHeader="Från uppdragssamordnare: avlösare" in_TextInputLabel="Timmar att utbetala" in_TextToInput="[HoursOrTimesToOpenEplatform]" />
                       </Sequence>
                     </If.Else>
                   </If>
@@ -1036,9 +1055,9 @@
                   <FlowStep x:Name="__ReferenceID0" sap2010:WorkflowViewState.IdRef="FlowStep_5">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <av:Point x:Key="ShapeLocation">420,689.5</av:Point>
+                        <av:Point x:Key="ShapeLocation">430,769.5</av:Point>
                         <av:Size x:Key="ShapeSize">110,70</av:Size>
-                        <av:PointCollection x:Key="ConnectorLocation">475,759.5 475,804</av:PointCollection>
+                        <av:PointCollection x:Key="ConnectorLocation">485,839.5 485,869.5 490,869.5 490,895</av:PointCollection>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <Sequence DisplayName="Save And Close Case" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_404">
@@ -1077,14 +1096,14 @@
                       <FlowStep x:Name="__ReferenceID7" sap2010:WorkflowViewState.IdRef="FlowStep_6">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <av:Point x:Key="ShapeLocation">420,804</av:Point>
+                            <av:Point x:Key="ShapeLocation">435,895</av:Point>
                             <av:Size x:Key="ShapeSize">110,70</av:Size>
-                            <av:PointCollection x:Key="ConnectorLocation">475,874 475,904 470,904 470,920</av:PointCollection>
+                            <av:PointCollection x:Key="ConnectorLocation">490,965 490,995 480,995 480,1060</av:PointCollection>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                         <TryCatch DisplayName="TryCatch Update Excel" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="TryCatch_2">
                           <TryCatch.Try>
-                            <ui:WriteRange WorkbookPathResource="{x:Null}" AddHeaders="False" sap2010:Annotation.AnnotationText="FilePathToExcelFile" DataTable="[CopyOfExcel]" DisplayName="Write Range Workbook UpdateExcelfile" sap:VirtualizedContainerService.HintSize="334,147" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[ReportType]" StartingCell="A2" WorkbookPath="[FilePathToExcelFile]">
+                            <ui:WriteRange WorkbookPathResource="{x:Null}" AddHeaders="False" sap2010:Annotation.AnnotationText="FilePathToExcelFile" DataTable="[CopyOfExcel]" DisplayName="Write Range Workbook UpdateExcelfile" sap:VirtualizedContainerService.HintSize="466,147" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[ReportType]" StartingCell="A2" WorkbookPath="[FilePathToExcelFile]">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1106,34 +1125,43 @@
                                 <ActivityAction.Argument>
                                   <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                                 </ActivityAction.Argument>
-                                <Sequence sap:VirtualizedContainerService.HintSize="450,268" sap2010:WorkflowViewState.IdRef="Sequence_449">
+                                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="466,349" sap2010:WorkflowViewState.IdRef="Sequence_449">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,92" sap2010:WorkflowViewState.IdRef="LogMessage_40" Level="Info" Message="[&quot;Kunde inte uppdatera excelfilen: &quot; + FilePathToExcelFile +&quot;. Felmeddelande: &quot; + exception.Message]" />
-                                  <Throw DisplayName="Throw Unable To Update Excel" Exception="[New SystemException(&quot;Kunde inte uppdatera excelfil med timmar rapporterade.&quot;)]" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="Throw_31" />
+                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="432,175" sap2010:WorkflowViewState.IdRef="LogMessage_40" Level="Info" Message="[&quot;Kunde inte uppdatera excelfilen: &quot; + FilePathToExcelFile +&quot;. Felmeddelande: &quot; + exception.Message]" />
+                                  <Throw DisplayName="Throw Unable To Update Excel" Exception="[New SystemException(&quot;Kunde inte uppdatera excelfil med timmar rapporterade.&quot;)]" sap:VirtualizedContainerService.HintSize="432,114" sap2010:WorkflowViewState.IdRef="Throw_31" />
                                 </Sequence>
                               </ActivityAction>
                             </Catch>
                           </TryCatch.Catches>
+                          <TryCatch.Finally>
+                            <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="466,90" sap2010:WorkflowViewState.IdRef="Sequence_460">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </TryCatch.Finally>
                         </TryCatch>
                         <FlowStep.Next>
                           <FlowDecision x:Name="__ReferenceID9" Condition="[ReportType.Equals(&quot;Kontaktperson LSS&quot;)]" DisplayName="Change Status to Klar" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_1">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                <av:Point x:Key="ShapeLocation">440,920</av:Point>
+                                <av:Point x:Key="ShapeLocation">450,1060</av:Point>
                                 <av:Size x:Key="ShapeSize">60,60</av:Size>
-                                <av:PointCollection x:Key="TrueConnector">440,950 380,950 380,1055</av:PointCollection>
+                                <av:PointCollection x:Key="TrueConnector">450,1090 380,1090 380,1165</av:PointCollection>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                             <FlowDecision.True>
                               <FlowStep x:Name="__ReferenceID8" sap2010:WorkflowViewState.IdRef="FlowStep_7">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <av:Point x:Key="ShapeLocation">325,1055</av:Point>
+                                    <av:Point x:Key="ShapeLocation">325,1165</av:Point>
                                     <av:Size x:Key="ShapeSize">110,70</av:Size>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
@@ -1196,9 +1224,9 @@
               <FlowStep x:Key="Ledsagarservice LSS" x:Name="__ReferenceID2" sap2010:WorkflowViewState.IdRef="FlowStep_8">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <av:Point x:Key="ShapeLocation">645,375</av:Point>
+                    <av:Point x:Key="ShapeLocation">645,525</av:Point>
                     <av:Size x:Key="ShapeSize">110,70</av:Size>
-                    <av:PointCollection x:Key="ConnectorLocation">700,445 700,659.5 475,659.5 475,689.5</av:PointCollection>
+                    <av:PointCollection x:Key="ConnectorLocation">700,595 700,739.5 485,739.5 485,769.5</av:PointCollection>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <Sequence DisplayName="Ledsagarservice LSS" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_118">
@@ -1415,9 +1443,9 @@
               <FlowStep x:Key="Korttidsvistelse hos stödfamilj" x:Name="__ReferenceID5" sap2010:WorkflowViewState.IdRef="FlowStep_10">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <av:Point x:Key="ShapeLocation">60,486.5</av:Point>
+                    <av:Point x:Key="ShapeLocation">60,636.5</av:Point>
                     <av:Size x:Key="ShapeSize">110,70</av:Size>
-                    <av:PointCollection x:Key="ConnectorLocation">115,556.5 115,657.8283333333334 475,657.8283333333334 475,689.5</av:PointCollection>
+                    <av:PointCollection x:Key="ConnectorLocation">115,706.5 115,736.5 485,736.5 485,769.5</av:PointCollection>
                     <av:Point x:Key="AnnotationLocation">140,420</av:Point>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
@@ -1434,8 +1462,8 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="486,57" sap2010:WorkflowViewState.IdRef="LogMessage_25" Level="Info" Message="[&quot;Handles &quot; + ReportType]" />
-                  <Sequence DisplayName="Etjänst" sap:VirtualizedContainerService.HintSize="486,613" sap2010:WorkflowViewState.IdRef="Sequence_220">
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="LogMessage_25" Level="Info" Message="[&quot;Handles &quot; + ReportType]" />
+                  <Sequence DisplayName="Etjänst" sap:VirtualizedContainerService.HintSize="486,1486" sap2010:WorkflowViewState.IdRef="Sequence_220">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:Boolean" Name="Success" />
                       <Variable x:TypeArguments="sd:DataTable" Name="CaseManagerInfoToOeP" />
@@ -1446,7 +1474,7 @@
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <If sap2010:Annotation.AnnotationText="" Condition="[String.IsNullOrWhiteSpace(OmkostnadPris) OrElse String.IsNullOrWhiteSpace(ArvodePris)]" DisplayName="If Omkostnadspris eller Arvodespris Tomt " sap:VirtualizedContainerService.HintSize="452,311" sap2010:WorkflowViewState.IdRef="If_72">
+                    <If sap2010:Annotation.AnnotationText="" Condition="[String.IsNullOrWhiteSpace(OmkostnadPris) OrElse String.IsNullOrWhiteSpace(ArvodePris)]" DisplayName="If Omkostnadspris eller Arvodespris Tomt " sap:VirtualizedContainerService.HintSize="452,518" sap2010:WorkflowViewState.IdRef="If_72">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1455,7 +1483,7 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                       <If.Then>
-                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,116" sap2010:WorkflowViewState.IdRef="Sequence_222">
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_222">
                           <Sequence.Variables>
                             <Variable x:TypeArguments="x:String" Name="InternalMessage" />
                           </Sequence.Variables>
@@ -1465,11 +1493,11 @@
                               <x:Boolean x:Key="IsPinned">False</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Throw Exception="[New BusinessRuleException(&quot;Manuell handläggning krävs. Anledningen är troligen för att: &quot; + If(String.IsNullOrWhiteSpace(OmkostnadPris), &quot; omkostnadspris saknas i Excelfilen 'LSS Rapporterde Timmar'. Eller &quot;,&quot;&quot;) + If(String.IsNullOrWhiteSpace(ArvodePris), &quot;arvodepris saknas i Excelfilen 'LSS Rapporterde Timmar'. Eller &quot;, &quot;&quot;) + &quot; att uppdragstagaren/vård- och omsorgstagaren inte är inlagd i filen/fel namn/personnummer&quot;)]" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="Throw_25" />
+                          <Throw Exception="[New BusinessRuleException(&quot;Manuell handläggning krävs. Anledningen är troligen för att: &quot; + If(String.IsNullOrWhiteSpace(OmkostnadPris), &quot; omkostnadspris saknas i Excelfilen 'LSS Rapporterde Timmar'. Eller &quot;,&quot;&quot;) + If(String.IsNullOrWhiteSpace(ArvodePris), &quot;arvodepris saknas i Excelfilen 'LSS Rapporterde Timmar'. Eller &quot;, &quot;&quot;) + &quot; att uppdragstagaren/vård- och omsorgstagaren inte är inlagd i filen/fel namn/personnummer&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_25" />
                         </Sequence>
                       </If.Then>
                       <If.Else>
-                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_223">
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_223">
                           <Sequence.Variables>
                             <Variable x:TypeArguments="x:Boolean" Name="CaseOpened" />
                           </Sequence.Variables>
@@ -1478,7 +1506,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <occ:Open_Case_To_Change_Content DisplayName="Open Case To Change Content" sap:VirtualizedContainerService.HintSize="416,118" sap2010:WorkflowViewState.IdRef="Open_Case_To_Change_Content_3" in_CaseID="[CaseID]" />
+                          <occ:Open_Case_To_Change_Content DisplayName="Open Case To Change Content" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Open_Case_To_Change_Content_3" in_CaseID="[CaseID]" />
                         </Sequence>
                       </If.Else>
                     </If>
@@ -1490,9 +1518,9 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </occ:Type_Into_Content_Text_Input>
-                    <occ:Type_Into_Content_Text_Input DisplayName="Type Into Content Text Input" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="Type_Into_Content_Text_Input_7" in_CaseID="[CaseID]" in_TextInputHeader="Från uppdragssamordnare: Korttidsvistelse hos stödfamilj" in_TextInputLabel="Arvode A-pris" in_TextToInput="[ArvodePris]" />
-                    <occ:Type_Into_Content_Text_Input DisplayName="Type Into Content Text Input" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="Type_Into_Content_Text_Input_12" in_CaseID="[CaseID]" in_TextInputHeader="Från uppdragssamordnare: Korttidsvistelse hos stödfamilj" in_TextInputLabel="Omkostnad A-pris" in_TextToInput="[OmkostnadPris]" />
-                    <occ:Type_Into_Content_Text_Input DisplayName="Type Into Content Text Input" sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="Type_Into_Content_Text_Input_13" in_CaseID="[CaseID]" in_TextInputHeader="Från uppdragssamordnare: Korttidsvistelse hos stödfamilj" in_TextInputLabel="Omkostnad antal" in_TextToInput="[OmkostnadAntal.ToString]" />
+                    <occ:Type_Into_Content_Text_Input DisplayName="Type Into Content Text Input" sap:VirtualizedContainerService.HintSize="452,279" sap2010:WorkflowViewState.IdRef="Type_Into_Content_Text_Input_7" in_CaseID="[CaseID]" in_TextInputHeader="Från uppdragssamordnare: Korttidsvistelse hos stödfamilj" in_TextInputLabel="Arvode A-pris" in_TextToInput="[ArvodePris]" />
+                    <occ:Type_Into_Content_Text_Input DisplayName="Type Into Content Text Input" sap:VirtualizedContainerService.HintSize="452,279" sap2010:WorkflowViewState.IdRef="Type_Into_Content_Text_Input_12" in_CaseID="[CaseID]" in_TextInputHeader="Från uppdragssamordnare: Korttidsvistelse hos stödfamilj" in_TextInputLabel="Omkostnad A-pris" in_TextToInput="[OmkostnadPris]" />
+                    <occ:Type_Into_Content_Text_Input DisplayName="Type Into Content Text Input" sap:VirtualizedContainerService.HintSize="452,270" sap2010:WorkflowViewState.IdRef="Type_Into_Content_Text_Input_13" in_CaseID="[CaseID]" in_TextInputHeader="Från uppdragssamordnare: Korttidsvistelse hos stödfamilj" in_TextInputLabel="Omkostnad antal" in_TextToInput="[OmkostnadAntal.ToString]" />
                   </Sequence>
                 </Sequence>
                 <FlowStep.Next>
@@ -1502,9 +1530,9 @@
               <FlowStep x:Key="Kontaktperson LSS" x:Name="__ReferenceID4" sap2010:WorkflowViewState.IdRef="FlowStep_9">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <av:Point x:Key="ShapeLocation">885,275</av:Point>
+                    <av:Point x:Key="ShapeLocation">885,425</av:Point>
                     <av:Size x:Key="ShapeSize">110,70</av:Size>
-                    <av:PointCollection x:Key="ConnectorLocation">940,345 940,724.5 530,724.5</av:PointCollection>
+                    <av:PointCollection x:Key="ConnectorLocation">940,495 940,804.5 540,804.5</av:PointCollection>
                     <av:Point x:Key="AnnotationLocation">810,400</av:Point>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
@@ -1558,7 +1586,7 @@
                   <av:Point x:Key="AnnotationLocation">780,89</av:Point>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <Sequence sap2010:Annotation.AnnotationText="Lägg till koll att den inte har rapporterat för samma månad redan (i excelfil)" DisplayName="Extract Data From LifeCare" sap:VirtualizedContainerService.HintSize="486,1708" sap2010:WorkflowViewState.IdRef="Sequence_455">
+              <Sequence sap2010:Annotation.AnnotationText="Lägg till koll att den inte har rapporterat för samma månad redan (i excelfil)" DisplayName="Extract Data From LifeCare" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_455">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="scg:List(x:Int32)" Name="ListOfRowIndex" />
                   <Variable x:TypeArguments="x:String" Name="TableTagName" />
@@ -1748,7 +1776,7 @@
                     </If>
                   </Sequence>
                 </Switch>
-                <If Condition="[ListOfRowIndex.Count &lt; 1]" DisplayName="If No beslut found" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="If_87">
+                <If Condition="[ListOfRowIndex.Count &lt; 1]" DisplayName="If No beslut found" sap:VirtualizedContainerService.HintSize="452,371" sap2010:WorkflowViewState.IdRef="If_87">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1756,17 +1784,17 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <If.Then>
-                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,182" sap2010:WorkflowViewState.IdRef="Sequence_312">
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_312">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <Throw DisplayName="Throw No Decision Found" Exception="[New BusinessRuleException(&quot;Inget beslut funnet i LifeCare.&quot;)]" sap:VirtualizedContainerService.HintSize="416,118" sap2010:WorkflowViewState.IdRef="Throw_18" />
+                      <Throw DisplayName="Throw No Decision Found" Exception="[New BusinessRuleException(&quot;Inget beslut funnet i LifeCare.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_18" />
                     </Sequence>
                   </If.Then>
                   <If.Else>
-                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,94" sap2010:WorkflowViewState.IdRef="Sequence_313">
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_313">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2419,7 +2447,7 @@
                     </Sequence>
                   </If.Else>
                 </If>
-                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="LifeCare\ChecknigDataFromLifeCare.xaml" sap:VirtualizedContainerService.HintSize="452,182" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="LifeCare\ChecknigDataFromLifeCare.xaml">
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="LifeCare\ChecknigDataFromLifeCare.xaml" sap:VirtualizedContainerService.HintSize="452,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="LifeCare\ChecknigDataFromLifeCare.xaml">
                   <ui:InvokeWorkflowFile.Arguments>
                     <OutArgument x:TypeArguments="x:String" x:Key="out_InternalMessage">[InternalMessage]</OutArgument>
                     <OutArgument x:TypeArguments="x:String" x:Key="out_DecidedQuantityFromLifeCare">[DecidedQuantityFromLifeCare]</OutArgument>
@@ -2434,7 +2462,7 @@
                     <OutArgument x:TypeArguments="x:Boolean" x:Key="out_CalculateTotalYear">[CalculateTotalYear]</OutArgument>
                   </ui:InvokeWorkflowFile.Arguments>
                 </ui:InvokeWorkflowFile>
-                <If Condition="[CalculateTotalYear]" DisplayName="If CalculateTotalYear" sap:VirtualizedContainerService.HintSize="452,707" sap2010:WorkflowViewState.IdRef="If_122">
+                <If Condition="[CalculateTotalYear]" DisplayName="If CalculateTotalYear" sap:VirtualizedContainerService.HintSize="452,699" sap2010:WorkflowViewState.IdRef="If_122">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2442,7 +2470,7 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <If.Then>
-                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,474" sap2010:WorkflowViewState.IdRef="Sequence_429">
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,466" sap2010:WorkflowViewState.IdRef="Sequence_429">
                       <Sequence.Variables>
                         <Variable x:TypeArguments="scg:List(x:Int32)" Name="ListOfMatchedRowIndex" />
                         <Variable x:TypeArguments="scg:List(x:String)" Name="ListOfMonths" />
@@ -2453,7 +2481,7 @@
                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <Assign DisplayName="Assign ListOfMatchedRowIndex" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="Assign_326">
+                      <Assign DisplayName="Assign ListOfMatchedRowIndex" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_326">
                         <Assign.To>
                           <OutArgument x:TypeArguments="scg:List(x:Int32)">[ListOfMatchedRowIndex]</OutArgument>
                         </Assign.To>
@@ -2770,7 +2798,7 @@
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <av:Point x:Key="ShapeLocation">405,215</av:Point>
                       <av:Size x:Key="ShapeSize">110,70</av:Size>
-                      <av:PointCollection x:Key="ConnectorLocation">460,285 460,376.5</av:PointCollection>
+                      <av:PointCollection x:Key="ConnectorLocation">460,285 460,315 375,315 375,496.5 460,496.5 460,526.5</av:PointCollection>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Excel.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Excel\Excel.xaml">
@@ -2825,7 +2853,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence sap2010:Annotation.AnnotationText="sätt try catch runt allt och logga" DisplayName="Body" sap:VirtualizedContainerService.HintSize="634,56" sap2010:WorkflowViewState.IdRef="Sequence_327">
+            <Sequence sap2010:Annotation.AnnotationText="sätt try catch runt allt och logga" DisplayName="Body" sap:VirtualizedContainerService.HintSize="484,56" sap2010:WorkflowViewState.IdRef="Sequence_327">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:Boolean" Name="Success" />
               </Sequence.Variables>
@@ -2836,7 +2864,7 @@
                   <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <Assign DisplayName="Assign InternalMessage" sap:VirtualizedContainerService.HintSize="600,179" sap2010:WorkflowViewState.IdRef="Assign_313">
+              <Assign DisplayName="Assign InternalMessage" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_313">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:String">[InternalMessage]</OutArgument>
                 </Assign.To>
@@ -2844,7 +2872,7 @@
                   <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
                 </Assign.Value>
               </Assign>
-              <oc:Add_Internal_Message AttachmentFilepaths="{x:Null}" ExternalID="{x:Null}" ExternalIDSystem="{x:Null}" Headers="{x:Null}" MessageID="{x:Null}" PrincipalName="{x:Null}" StatusCode="{x:Null}" Success="{x:Null}" UserID="{x:Null}" CaseID="[CaseID]" DisplayName="Add Internal Message" DomainURL="[OePUrl]" sap:VirtualizedContainerService.HintSize="600,61" sap2010:WorkflowViewState.IdRef="Add_Internal_Message_2" Message="[InternalMessage]" NumberOfTries="1" Password="[OePPassword]" PrincipalUserID="[OePUsername]" RequestTimeout="15000" TimeStamp="[Now]" Username="[OePUsername]">
+              <oc:Add_Internal_Message AttachmentFilepaths="{x:Null}" ExternalID="{x:Null}" ExternalIDSystem="{x:Null}" Headers="{x:Null}" MessageID="{x:Null}" PrincipalName="{x:Null}" StatusCode="{x:Null}" Success="{x:Null}" UserID="{x:Null}" CaseID="[CaseID]" DisplayName="Add Internal Message" DomainURL="[OePUrl]" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Add_Internal_Message_2" Message="[InternalMessage]" NumberOfTries="1" Password="[OePPassword]" PrincipalUserID="[OePUsername]" RequestTimeout="15000" TimeStamp="[Now]" Username="[OePUsername]">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -2852,7 +2880,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </oc:Add_Internal_Message>
-              <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope Remove Managers" sap:VirtualizedContainerService.HintSize="600,61" sap2010:WorkflowViewState.IdRef="RetryScope_15" NumberOfRetries="3">
+              <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope Remove Managers" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="RetryScope_15" NumberOfRetries="3">
                 <ui:RetryScope.ActivityBody>
                   <ActivityAction>
                     <oc:Remove_Managers ExternalID="{x:Null}" ExternalIDSystem="{x:Null}" Headers="{x:Null}" StatusCode="{x:Null}" setManagersReturn="{x:Null}" CaseID="[CaseID]" DisplayName="Remove Robot User as Manager" DomainURL="[OePUrl]" sap:VirtualizedContainerService.HintSize="284,239" sap2010:WorkflowViewState.IdRef="Remove_Managers_8" ManagerGroupNames="[New List(Of String)]" ManagersAsUserID="[new list(of String) from {OePUsername}]" NumberOfTries="1" Password="[OePPassword]" RequestTimeout="15000" Success="[Success]" Username="[OePUsername]" />
@@ -2870,14 +2898,14 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </ui:RetryScope>
-              <oc:Set_Status EventID="{x:Null}" ExternalID="{x:Null}" ExternalIDSystem="{x:Null}" Headers="{x:Null}" PrincipalName="{x:Null}" PrincipalUserID="{x:Null}" StatusCode="{x:Null}" StatusID="{x:Null}" Success="{x:Null}" CaseID="[CaseID]" DisplayName="Set Status" DomainURL="[OePUrl]" sap:VirtualizedContainerService.HintSize="600,907" sap2010:WorkflowViewState.IdRef="Set_Status_1" NumberOfTries="1" Password="[OePPassword]" RequestTimeout="15000" StatusAlias="Manuell hantering" Username="[OePUsername]" />
-              <Rethrow sap:VirtualizedContainerService.HintSize="434,25" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+              <oc:Set_Status EventID="{x:Null}" ExternalID="{x:Null}" ExternalIDSystem="{x:Null}" Headers="{x:Null}" PrincipalName="{x:Null}" PrincipalUserID="{x:Null}" StatusCode="{x:Null}" StatusID="{x:Null}" Success="{x:Null}" CaseID="[CaseID]" DisplayName="Set Status" DomainURL="[OePUrl]" sap:VirtualizedContainerService.HintSize="416,903" sap2010:WorkflowViewState.IdRef="Set_Status_1" NumberOfTries="1" Password="[OePPassword]" RequestTimeout="15000" StatusAlias="Manuell hantering" Username="[OePUsername]" />
+              <Rethrow sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
             </Sequence>
           </ActivityAction>
         </Catch>
       </TryCatch.Catches>
       <TryCatch.Finally>
-        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="634,94" sap2010:WorkflowViewState.IdRef="Sequence_456">
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="484,90" sap2010:WorkflowViewState.IdRef="Sequence_456">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
